@@ -3,7 +3,7 @@ Welcome to the 2143-Object-Oriented-Programming wiki!
 
 # Core OOP Principles in C++
 
-This page explains the four core principles of Object-Oriented Programming (OOP) with day-to-day examples and C++ code snippets.
+This page explains the four core principles of Object-Oriented Programming (OOP) with and code snippets in C++.
 
 ---
 
