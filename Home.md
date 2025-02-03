@@ -1,165 +1,127 @@
-#include <iostream>
-#include <string>
-using namespace std;
+1. Class
+A class is a blueprint for creating objects. It defines attributes (data members) and behaviors (methods).
 
-/*
-===============================================
-1. Encapsulation
-===============================================
-Definition: Bundling data (attributes) and methods (functions) that operate on the data into a single unit (class) and restricting access to certain details.
+Example:
+cpp
+Copy
+Edit
+class Car {
+public:
+    string brand;
+    int speed;
+    
+    void display() {
+        cout << "Brand: " << brand << ", Speed: " << speed << " km/h" << endl;
+    }
+};
+2. Class Variable
+A class variable is shared among all instances of a class. It is declared as static.
 
-Day-to-Day Example: A bank account where you can deposit or withdraw money, but you cannot directly modify the balance.
+Example:
+cpp
+Copy
+Edit
+class Counter {
+public:
+    static int count;
+    
+    Counter() { count++; }
+};
 
-Code Example:
-*/
+int Counter::count = 0;
+3. Constructor
+A constructor is a special function that initializes an object when it is created.
+
+Example:
+cpp
+Copy
+Edit
+class Car {
+public:
+    string brand;
+    
+    Car() {  // Constructor
+        brand = "Toyota";
+    }
+};
+4. Copy Constructor
+A copy constructor creates a new object as a copy of an existing object.
+
+Example:
+cpp
+Copy
+Edit
+class Car {
+public:
+    string brand;
+    
+    Car(string b) { brand = b; }
+    
+    Car(const Car &c) {  // Copy Constructor
+        brand = c.brand;
+    }
+};
+5. Parameterized Constructor
+A parameterized constructor accepts arguments to initialize an object.
+
+Example:
+cpp
+Copy
+Edit
+class Car {
+public:
+    string brand;
+    
+    Car(string b) { brand = b; }  // Parameterized Constructor
+};
+6. Data Member
+A data member is a variable inside a class that stores object data.
+
+Example:
+cpp
+Copy
+Edit
+class Student {
+public:
+    string name;  // Data member
+    int age;
+};
+7. Instance of a Class
+An instance is an object created from a class.
+
+Example:
+cpp
+Copy
+Edit
+Car myCar; // Creating an instance of class Car
+8. Encapsulation
+Encapsulation hides internal details and provides controlled access.
+
+Example:
+cpp
+Copy
+Edit
 class BankAccount {
 private:
-    double balance;  // Private attribute (encapsulated)
+    double balance;  // Private data member
 
 public:
-    BankAccount(double initialBalance) : balance(initialBalance) {}
-
-    void deposit(double amount) {
-        if (amount > 0) {
-            balance += amount;
-        }
-    }
-
-    void withdraw(double amount) {
-        if (amount > 0 && amount <= balance) {
-            balance -= amount;
-        }
-    }
-
-    double getBalance() const {
-        return balance;
-    }
+    void setBalance(double b) { balance = b; }  // Public method to modify balance
+    double getBalance() { return balance; }
 };
+9. Overriding Functions
+Function overriding occurs when a subclass defines a method with the same signature as its parent class.
 
-/*
-===============================================
-2. Abstraction
-===============================================
-Definition: Hiding complex implementation details and exposing only the necessary functionality.
-
-Day-to-Day Example: Driving a car where you don't need to know how the engine works internally. You only interact with the steering wheel, pedals, and gear shift.
-
-Code Example:
-*/
-class Car {
-private:
-    string engine;  // Hidden implementation detail
-
-    void igniteEngine() {  // Private method (hidden from the user)
-        cout << "Igniting " << engine << endl;
-    }
-
+Example:
+cpp
+Copy
+Edit
+class Animal {
 public:
-    Car() : engine("V8 Engine") {}
-
-    void start() {
-        igniteEngine();
-        cout << "Car started" << endl;
-    }
+    virtual void makeSound() { cout << "Animal sound" << endl; }
 };
 
-/*
-===============================================
-3. Inheritance
-===============================================
-Definition: Creating a new class based on an existing class, inheriting its properties and behaviors.
-
-Day-to-Day Example: A vehicle hierarchy where a `Car` and a `Bike` are both types of `Vehicle`. They inherit common properties like `speed` and methods like `move()`.
-
-Code Example:
-*/
-class Vehicle {
-protected:
-    int speed;
-
+class Dog : public Animal {
 public:
-    Vehicle(int speed) : speed(speed) {}
-
-    void move() const {
-        cout << "Moving at " << speed << " km/h" << endl;
-    }
+    void makeSound() override { cout << "Bark" << endl; }  // Overriding function
 };
-
-class CarInherited : public Vehicle {
-private:
-    string brand;
-
-public:
-    CarInherited(int speed, string brand) : Vehicle(speed), brand(brand) {}
-
-    void honk() const {
-        cout << brand << " car is honking!" << endl;
-    }
-};
-
-/*
-===============================================
-4. Polymorphism
-===============================================
-Definition: The ability of different classes to be treated as instances of the same class through method overriding and overloading.
-
-Day-to-Day Example: A music player that can play different types of audio files (MP3, WAV, etc.). Each file type has its own implementation of the `play()` method, but the music player treats them all the same.
-
-Code Example:
-*/
-class AudioFile {
-public:
-    virtual void play() const = 0;  // Pure virtual function (abstract class)
-};
-
-class MP3 : public AudioFile {
-public:
-    void play() const override {
-        cout << "Playing MP3 file" << endl;
-    }
-};
-
-class WAV : public AudioFile {
-public:
-    void play() const override {
-        cout << "Playing WAV file" << endl;
-    }
-};
-
-/*
-===============================================
-Main Function
-===============================================
-*/
-int main() {
-    // 1. Encapsulation Example
-    cout << "===== Encapsulation =====" << endl;
-    BankAccount account(1000);
-    account.deposit(500);
-    account.withdraw(200);
-    cout << "Current Balance: " << account.getBalance() << endl;  // Output: 1300
-    cout << endl;
-
-    // 2. Abstraction Example
-    cout << "===== Abstraction =====" << endl;
-    Car myCar;
-    myCar.start();  // Output: Igniting V8 Engine \n Car started
-    cout << endl;
-
-    // 3. Inheritance Example
-    cout << "===== Inheritance =====" << endl;
-    CarInherited myInheritedCar(120, "Toyota");
-    myInheritedCar.move();  // Output: Moving at 120 km/h
-    myInheritedCar.honk();  // Output: Toyota car is honking!
-    cout << endl;
-
-    // 4. Polymorphism Example
-    cout << "===== Polymorphism =====" << endl;
-    AudioFile* files[] = {new MP3(), new WAV()};
-    for (const auto& file : files) {
-        file->play();  // Output: Playing MP3 file \n Playing WAV file
-        delete file;   // Free memory
-    }
-
-    return 0;
-}
