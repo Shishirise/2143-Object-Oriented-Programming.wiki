@@ -1,8 +1,6 @@
 # OOP Terminology
 ## 1. Class
-A class is a blueprint or template for creating objects (instances). It defines the attributes (also called properties or data members) and behaviors (also called methods or functions) that the objects of the class will have.
-
-  In object-oriented programming (OOP), classes encapsulate data and the functions that operate on that data into a single unit. Objects created from a class are instances of that class and can hold specific values for the attributes and access the methods defined in the class.
+A class in C++ is a user-defined template for creating objects. It defines the properties (data members) and behaviors (member functions) the objects created from the class will have. A class serves as a template from which individual objects are instantiated, allowing for encapsulation, inheritance, and polymorphism.
 
 ## 2. Class Variable
  A class variable is a variable that is shared by all instances (objects) of a class. They are usually used for data that should be consistent across all instances.
