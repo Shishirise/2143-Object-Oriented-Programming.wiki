@@ -4,11 +4,6 @@
 A **class** is a blueprint for creating objects. It defines attributes (data members) and behaviors (methods).
 
 ```cpp
-#include <iostream>  // Includes the I/O stream library to use cout
-#include <string>    // Includes the string library to use string type
-
-using namespace std; // Allows the use of standard library names without prefixing "std::"
-
 class Dates {  // Defines a class named "Dates"
 public:
     string month;  // Data member to store the month (of type string)
@@ -29,3 +24,29 @@ int main() {
 
     return 0;  // Indicates successful program termination
 }
+## Instance Variables 
+A class variable (instance variable) is a variable that belongs to an object created from the class.
+```cpp
+class Car {
+public:
+    int totalCars;  // Instance variable, specific to each object of the class
+    
+    Car() {  // Constructor
+        totalCars = 0;  // Initializes totalCars for each object
+    }
+
+    void increment() {  // Method to increase totalCars
+        totalCars++;  // Increments totalCars for the specific object
+    }
+};
+
+// Example usage:
+Car car1;  // Creates an object car1
+car1.increment();  // Increments car1's totalCars (car1.totalCars = 1)
+
+Car car2;  // Creates another object car2
+car2.increment();  // Increments car2's totalCars (car2.totalCars = 1)
+
+cout << "Car 1 Total Cars: " << car1.totalCars << endl;  // Outputs: Car 1 Total Cars: 1
+cout << "Car 2 Total Cars: " << car2.totalCars << endl;  // Outputs: Car 2 Total Cars: 1
+
