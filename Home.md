@@ -32,5 +32,5 @@ Polymorphism in C++ is the ability of a function, method, or operator to behave 
 ## 11. Inheritance
 Inheritance in C++ is an object-oriented programming concept where a derived class acquires the properties and behaviors of a base class. This promotes code reusability, hierarchical relationships, and better organization by allowing the derived class to extend or modify the functionality of the base class.
 
-## 10. Encapsulation
+## 12. Encapsulation
 Encapsulation is the bundling of the data (variables) and the methods (functions) that operate on the data into a single unit, called a class. Encapsulation also restricts direct access to some of the object's components, which can prevent unintended interference and misuse of the data.
