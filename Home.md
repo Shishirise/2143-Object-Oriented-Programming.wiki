@@ -48,3 +48,20 @@ public:
     virtual ~car(){}
 };
 ```
+## 14.Dynamic Polymorphism
+
+Dynamic polymorphism allows method overriding and enables run-time method resolution using base class pointers or references. This is achieved through virtual functions.
+
+```cpp
+// Base class
+class Car {
+public:
+    virtual void drive() { // Virtual function for dynamic polymorphism
+        cout << "This car is moving" << endl;
+    }
+
+    virtual ~Car() { // Virtual destructor for proper cleanup
+        cout << "Car destroyed" << endl;
+    }
+};
+
