@@ -26,7 +26,7 @@ A special member function is automatically called when an object goes out of sco
 ## 9. Function Overloading
 Function overloading allows multiple functions with the same name to be defined as long as they have different parameter lists.
 ```cpp
-lass Car{
+class Car{
 public:
    virtual void drive(){
         cout<<"this car is moving"<< endl;
