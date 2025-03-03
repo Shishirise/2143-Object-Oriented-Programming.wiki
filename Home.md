@@ -39,17 +39,34 @@ public:
         
 };
 ```
+## 10. Function Overriding 
+Function overriding occurs when a derived class provides a new implementation for a function that is already defined in its base class.
+```cpp
+class Car {
+public:
+    virtual void drive() {  // Virtual function for overriding
+        cout << "This car is moving" << endl;
+    }
+    virtual ~Car() {} 
+};
+class Sedan: public Car {
+public:
+    void drive() override {  // Overriding the base class function
+        cout << "Sedan runs smoothly" << endl;
+    }
+};
+```
 
-## 10. Polymorphism
+## 11. Polymorphism
 Polymorphism is the ability of a function, method, or operator to behave differently based on the context. It allows the same function or operator to work with different data types or objects, enabling flexibility and reuse code.
 
-## 11. Inheritance
+## 12. Inheritance
 Inheritance is an object-oriented programming concept where a derived class acquires the properties and behaviors of a base class. This promotes code reusability, hierarchical relationships, and better organization by allowing the derived class to extend or modify the functionality of the base class.
 
-## 12. Encapsulation
+## 13. Encapsulation
 Encapsulation is the bundling of the data (variables) and the methods (functions) that operate on the data into a single unit, called a class. Encapsulation also restricts direct access to some of the object's components, which can prevent unintended interference and misuse of the data.
 
-## 13. Virtual Function
+## 14. Virtual Function
 A virtual function in C++ is a member function in a base class that you can override in a derived class. It allows dynamic (runtime) polymorphism.
 
 ```cpp
@@ -64,7 +81,7 @@ public:
     virtual ~car(){}
 };
 ```
-## 14.Dynamic Polymorphism
+## 15.Dynamic Polymorphism
 
 Dynamic polymorphism allows method overriding and enables run-time method resolution using base class pointers or references. This is achieved through virtual functions.
 
