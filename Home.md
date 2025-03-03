@@ -41,8 +41,7 @@ A virtual function in C++ is a member function in a base class that you can over
 class car{
 public:
 
-  //A virtual function in C++ is a member function in a base class that you can override in a derived class.
-    virtual void drive(){
+  //A virtual function in C++ is a member function in a base class 
         cout<<"this car is moving"<< endl;
     }
     virtual ~car(){}
