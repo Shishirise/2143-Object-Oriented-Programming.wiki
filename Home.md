@@ -37,7 +37,8 @@ Encapsulation is the bundling of the data (variables) and the methods (functions
 
 ## 13. Virtual Function
 A virtual function in C++ is a member function in a base class that you can override in a derived class. It allows dynamic (runtime) polymorphism.
-```
+
+```cpp
 class car{
 public:
 
