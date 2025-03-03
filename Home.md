@@ -34,3 +34,17 @@ Inheritance is an object-oriented programming concept where a derived class acqu
 
 ## 12. Encapsulation
 Encapsulation is the bundling of the data (variables) and the methods (functions) that operate on the data into a single unit, called a class. Encapsulation also restricts direct access to some of the object's components, which can prevent unintended interference and misuse of the data.
+
+## 13. Virtual Function
+A virtual function in C++ is a member function in a base class that you can override in a derived class. It allows dynamic (runtime) polymorphism.
+```
+class car{
+public:
+
+  //A virtual function in C++ is a member function in a base class that you can override in a derived class.
+    virtual void drive(){
+        cout<<"this car is moving"<< endl;
+    }
+    virtual ~car(){}
+};
+```
