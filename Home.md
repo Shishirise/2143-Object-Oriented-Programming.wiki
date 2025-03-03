@@ -33,12 +33,13 @@ public:
     }
     virtual ~Car(){}
 };
-class sedan :public Car{
+class sedan:public Car{
     public:
     void drive () override{ // Provide a specific implementation of a function that is already defined in the base class
         cout<<"Sedan Runs smoothly";
     }
 };
+```
 
 ## 10. Polymorphism
 Polymorphism is the ability of a function, method, or operator to behave differently based on the context. It allows the same function or operator to work with different data types or objects, enabling flexibility and reuse code.
