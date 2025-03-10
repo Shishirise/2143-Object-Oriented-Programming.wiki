@@ -99,6 +99,7 @@ public:
 };
 
 ## 16.JSON
+
 JSON (JavaScript Object Notation) is a simple format used to store and share data. It organizes information using key-value pairs, making it easy for clients to read and servers to understand. 
 
 
